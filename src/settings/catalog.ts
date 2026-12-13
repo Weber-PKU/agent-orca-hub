@@ -288,10 +288,11 @@ export async function catalogFor(cli: CliId, installed: InstalledCli | null, cac
       try {
         return JSON.parse(await fs.readFile(file, 'utf8')) as Catalog
       } catch {
-        const built = await buildCatalog(cli, installed)
+        const built = JSON.stringify(await buildCatalog(cli, installed))
         await fs.mkdir(cacheDir, { recursive: true })
-        await fs.writeFile(file, JSON.stringify(built))
-        return built
+        await fs.writeFile(file, built)
+        // Read back, because Orca refuses answers with fields that are undefined.
+        return JSON.parse(built) as Catalog
       }
     })()
     loaded.set(file, pending)
