@@ -1,0 +1,72 @@
+{
+  "manifestVersion": 2,
+  "id": "agent-orca-hub",
+  "name": "Agent Hub",
+  "version": "0.6.0",
+  "description": "Browse and change the settings, instructions, skills, MCP servers, plugins and bots of Claude Code, Codex, AGY and Orca in one sidebar panel.",
+  "author": {
+    "name": "Weber-PKU",
+    "url": "https://github.com/Weber-PKU"
+  },
+  "repository": "https://github.com/Weber-PKU/agent-orca-hub",
+  "license": "MIT",
+  "cover": {
+    "path": "assets/cover.png",
+    "alt": "Three pages of the Agent Hub panel: the Claude tab with instructions, skills and plugins, its settings page, and the model settings with switches and pickers."
+  },
+  "engines": {
+    "orca": ">=1.4.308"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "contributes": {
+    "panels": [
+      {
+        "id": "hub",
+        "title": "Agent Hub",
+        "icon": "layers",
+        "entry": "src/panel/index.html",
+        "ui": "html"
+      }
+    ],
+    "commands": [
+      {
+        "id": "agent-orca-hub.refresh",
+        "title": "Agent Hub: Refresh",
+        "when": "global"
+      }
+    ],
+    "settings": [
+      {
+        "key": "showOrcaBots",
+        "title": "Show bots",
+        "description": "Show the Bots tab.",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "key": "homeOverride",
+        "title": "Home folder",
+        "description": "Leave empty to use your user folder.",
+        "type": "string",
+        "default": "",
+        "placeholder": "C:\\Users\\YourName"
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "kind": "storage:own"
+    },
+    {
+      "kind": "settings:own"
+    },
+    {
+      "kind": "workspace:read"
+    },
+    {
+      "kind": "workspace:write"
+    }
+  ]
+}
